@@ -1,0 +1,17 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 训练产物(可选:如需要保留 train.json 请删除下面两行)
+# dataset/train.json
+# *.jsonl
+
+# 系统文件
+.DS_Store
+Thumbs.db

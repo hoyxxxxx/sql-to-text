@@ -1,0 +1,726 @@
+{
+    "database": "car_sales",
+    "tables": {
+        "brand": {
+            "columns": [
+                {
+                    "name": "brand_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": "PRI"
+                },
+                {
+                    "name": "brand_name",
+                    "type": "varchar(50)",
+                    "nullable": "NO",
+                    "key": "UNI"
+                }
+            ]
+        },
+        "customer": {
+            "columns": [
+                {
+                    "name": "customer_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": "PRI"
+                },
+                {
+                    "name": "name",
+                    "type": "varchar(30)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "gender",
+                    "type": "char(1)",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "phone",
+                    "type": "varchar(20)",
+                    "nullable": "NO",
+                    "key": "MUL"
+                },
+                {
+                    "name": "id_card",
+                    "type": "varchar(18)",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "address",
+                    "type": "varchar(200)",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "first_visit_date",
+                    "type": "date",
+                    "nullable": "YES",
+                    "key": ""
+                }
+            ]
+        },
+        "customer_intention": {
+            "columns": [
+                {
+                    "name": "intention_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": "PRI"
+                },
+                {
+                    "name": "customer_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": "MUL"
+                },
+                {
+                    "name": "model_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": "MUL"
+                },
+                {
+                    "name": "intention_level",
+                    "type": "varchar(10)",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "remark",
+                    "type": "text",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "follow_consultant",
+                    "type": "int",
+                    "nullable": "YES",
+                    "key": "MUL"
+                },
+                {
+                    "name": "next_contact_date",
+                    "type": "date",
+                    "nullable": "YES",
+                    "key": ""
+                }
+            ]
+        },
+        "employee": {
+            "columns": [
+                {
+                    "name": "employee_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": "PRI"
+                },
+                {
+                    "name": "name",
+                    "type": "varchar(30)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "employee_no",
+                    "type": "varchar(20)",
+                    "nullable": "NO",
+                    "key": "UNI"
+                },
+                {
+                    "name": "role",
+                    "type": "varchar(30)",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "department",
+                    "type": "varchar(30)",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "hire_date",
+                    "type": "date",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "supervisor_id",
+                    "type": "int",
+                    "nullable": "YES",
+                    "key": "MUL"
+                }
+            ]
+        },
+        "inventory_vehicle": {
+            "columns": [
+                {
+                    "name": "vin",
+                    "type": "varchar(17)",
+                    "nullable": "NO",
+                    "key": "PRI"
+                },
+                {
+                    "name": "model_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": "MUL"
+                },
+                {
+                    "name": "color",
+                    "type": "varchar(20)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "production_date",
+                    "type": "date",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "warehouse_date",
+                    "type": "date",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "purchase_cost",
+                    "type": "decimal(12,2)",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "retail_price",
+                    "type": "decimal(12,2)",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "status",
+                    "type": "enum('在库','已锁定','已售出','在途')",
+                    "nullable": "NO",
+                    "key": "MUL"
+                }
+            ]
+        },
+        "model": {
+            "columns": [
+                {
+                    "name": "model_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": "PRI"
+                },
+                {
+                    "name": "brand_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": "MUL"
+                },
+                {
+                    "name": "series_name",
+                    "type": "varchar(50)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "year",
+                    "type": "varchar(10)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "config_name",
+                    "type": "varchar(100)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "guide_price",
+                    "type": "decimal(12,2)",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "displacement",
+                    "type": "varchar(20)",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "model_type",
+                    "type": "varchar(30)",
+                    "nullable": "YES",
+                    "key": ""
+                }
+            ]
+        },
+        "order_detail": {
+            "columns": [
+                {
+                    "name": "detail_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": "PRI"
+                },
+                {
+                    "name": "order_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": "MUL"
+                },
+                {
+                    "name": "detail_type",
+                    "type": "varchar(50)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "description",
+                    "type": "varchar(200)",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "amount",
+                    "type": "decimal(12,2)",
+                    "nullable": "NO",
+                    "key": ""
+                }
+            ]
+        },
+        "safety_stock": {
+            "columns": [
+                {
+                    "name": "model_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": "PRI"
+                },
+                {
+                    "name": "threshold",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": ""
+                }
+            ]
+        },
+        "sales_order": {
+            "columns": [
+                {
+                    "name": "order_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": "PRI"
+                },
+                {
+                    "name": "customer_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": "MUL"
+                },
+                {
+                    "name": "sales_consultant_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": "MUL"
+                },
+                {
+                    "name": "vin",
+                    "type": "varchar(17)",
+                    "nullable": "NO",
+                    "key": "MUL"
+                },
+                {
+                    "name": "total_amount",
+                    "type": "decimal(12,2)",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "deposit_amount",
+                    "type": "decimal(12,2)",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "order_status",
+                    "type": "enum('待付定金','已付定金','已完成','已取消')",
+                    "nullable": "NO",
+                    "key": "MUL"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime",
+                    "nullable": "NO",
+                    "key": "MUL"
+                },
+                {
+                    "name": "delivery_time",
+                    "type": "datetime",
+                    "nullable": "YES",
+                    "key": ""
+                }
+            ]
+        },
+        "service_detail": {
+            "columns": [
+                {
+                    "name": "detail_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": "PRI"
+                },
+                {
+                    "name": "service_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": "MUL"
+                },
+                {
+                    "name": "item_name",
+                    "type": "varchar(100)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "quantity",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "unit_price",
+                    "type": "decimal(12,2)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "amount",
+                    "type": "decimal(12,2)",
+                    "nullable": "NO",
+                    "key": ""
+                }
+            ]
+        },
+        "service_order": {
+            "columns": [
+                {
+                    "name": "service_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": "PRI"
+                },
+                {
+                    "name": "customer_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": "MUL"
+                },
+                {
+                    "name": "vin",
+                    "type": "varchar(17)",
+                    "nullable": "NO",
+                    "key": "MUL"
+                },
+                {
+                    "name": "service_type",
+                    "type": "varchar(50)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "service_consultant_id",
+                    "type": "int",
+                    "nullable": "YES",
+                    "key": "MUL"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "expected_completion_time",
+                    "type": "datetime",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "total_cost",
+                    "type": "decimal(12,2)",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "status",
+                    "type": "varchar(20)",
+                    "nullable": "NO",
+                    "key": ""
+                }
+            ]
+        },
+        "v_customer_value": {
+            "columns": [
+                {
+                    "name": "customer_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "客户姓名",
+                    "type": "varchar(30)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "手机号",
+                    "type": "varchar(20)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "性别",
+                    "type": "char(1)",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "购车次数",
+                    "type": "bigint",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "购车总额",
+                    "type": "decimal(34,2)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "服务次数",
+                    "type": "bigint",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "服务总费用",
+                    "type": "decimal(34,2)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "客户等级",
+                    "type": "varchar(4)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "最近购车时间",
+                    "type": "datetime",
+                    "nullable": "YES",
+                    "key": ""
+                }
+            ]
+        },
+        "v_inventory_summary": {
+            "columns": [
+                {
+                    "name": "model_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "品牌",
+                    "type": "varchar(50)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "车系",
+                    "type": "varchar(50)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "年款",
+                    "type": "varchar(10)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "配置",
+                    "type": "varchar(100)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "指导价",
+                    "type": "decimal(12,2)",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "总库存",
+                    "type": "bigint",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "在库数量",
+                    "type": "decimal(23,0)",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "锁定数量",
+                    "type": "decimal(23,0)",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "已售数量",
+                    "type": "decimal(23,0)",
+                    "nullable": "YES",
+                    "key": ""
+                },
+                {
+                    "name": "在途数量",
+                    "type": "decimal(23,0)",
+                    "nullable": "YES",
+                    "key": ""
+                }
+            ]
+        },
+        "v_sales_performance": {
+            "columns": [
+                {
+                    "name": "employee_id",
+                    "type": "int",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "销售顾问",
+                    "type": "varchar(30)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "工号",
+                    "type": "varchar(20)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "订单数",
+                    "type": "bigint",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "销售额",
+                    "type": "decimal(34,2)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "毛利",
+                    "type": "decimal(35,2)",
+                    "nullable": "NO",
+                    "key": ""
+                },
+                {
+                    "name": "平均单价",
+                    "type": "decimal(16,6)",
+                    "nullable": "YES",
+                    "key": ""
+                }
+            ]
+        }
+    },
+    "relationships": [
+        {
+            "from": "customer_intention.customer_id",
+            "to": "customer.customer_id",
+            "type": "foreign_key"
+        },
+        {
+            "from": "customer_intention.follow_consultant",
+            "to": "employee.employee_id",
+            "type": "foreign_key"
+        },
+        {
+            "from": "customer_intention.model_id",
+            "to": "model.model_id",
+            "type": "foreign_key"
+        },
+        {
+            "from": "employee.supervisor_id",
+            "to": "employee.employee_id",
+            "type": "foreign_key"
+        },
+        {
+            "from": "inventory_vehicle.model_id",
+            "to": "model.model_id",
+            "type": "foreign_key"
+        },
+        {
+            "from": "model.brand_id",
+            "to": "brand.brand_id",
+            "type": "foreign_key"
+        },
+        {
+            "from": "order_detail.order_id",
+            "to": "sales_order.order_id",
+            "type": "foreign_key"
+        },
+        {
+            "from": "safety_stock.model_id",
+            "to": "model.model_id",
+            "type": "foreign_key"
+        },
+        {
+            "from": "sales_order.customer_id",
+            "to": "customer.customer_id",
+            "type": "foreign_key"
+        },
+        {
+            "from": "sales_order.sales_consultant_id",
+            "to": "employee.employee_id",
+            "type": "foreign_key"
+        },
+        {
+            "from": "sales_order.vin",
+            "to": "inventory_vehicle.vin",
+            "type": "foreign_key"
+        },
+        {
+            "from": "service_detail.service_id",
+            "to": "service_order.service_id",
+            "type": "foreign_key"
+        },
+        {
+            "from": "service_order.customer_id",
+            "to": "customer.customer_id",
+            "type": "foreign_key"
+        },
+        {
+            "from": "service_order.service_consultant_id",
+            "to": "employee.employee_id",
+            "type": "foreign_key"
+        },
+        {
+            "from": "service_order.vin",
+            "to": "inventory_vehicle.vin",
+            "type": "foreign_key"
+        }
+    ]
+}
