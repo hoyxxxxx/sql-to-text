@@ -1,0 +1,1022 @@
+{
+ "meta": {
+  "model_path": "D:\\models\\Qwen\\Qwen2.5-1.5B-Instruct",
+  "lora": "outputs/lora_qwen_sql",
+  "data": "dataset/train.json",
+  "limit": 100,
+  "seed": 2024,
+  "max_new_tokens": 700
+ },
+ "samples": [
+  {
+   "idx": 962,
+   "question": "请查询各个明细类型的记录数",
+   "instruction": "请将下面的中文问题改写为SQL查询语句",
+   "gold": "SELECT\n    detail_type AS grp,\n    COUNT(*)\nFROM order_detail\nGROUP BY\n    detail_type;",
+   "raw": "SELECT\n    od.detail_type AS grp,\n    COUNT(*) AS cnt\nFROM sales_order so\nJOIN order_detail od ON so.order_id = od.order_id\nGROUP BY\n    od.detail_type;",
+   "pred": "SELECT\n    od.detail_type AS grp,\n    COUNT(*) AS cnt\nFROM sales_order so\nJOIN order_detail od ON so.order_id = od.order_id\nGROUP BY\n    od.detail_type;",
+   "em": false,
+   "ex": false
+  },
+  {
+   "idx": 372,
+   "question": "查询项目单价大于0.17万的服务明细的项目数量",
+   "instruction": "请将下面的中文问题改写为SQL查询语句",
+   "gold": "SELECT\n    quantity\nFROM service_detail\nWHERE\n    unit_price > 0.17;",
+   "raw": "SELECT\n    quantity\nFROM service_detail\nWHERE\n    unit_price > 0.17;",
+   "pred": "SELECT\n    quantity\nFROM service_detail\nWHERE\n    unit_price > 0.17;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1491,
+   "question": "帮我分别统计每个明细类型的记录数",
+   "instruction": "根据数据库结构生成SQL",
+   "gold": "SELECT\n    detail_type AS grp,\n    COUNT(*)\nFROM order_detail\nGROUP BY\n    detail_type;",
+   "raw": "SELECT\n    detail_type AS grp,\n    COUNT(*)\nFROM order_detail\nGROUP BY\n    detail_type;",
+   "pred": "SELECT\n    detail_type AS grp,\n    COUNT(*)\nFROM order_detail\nGROUP BY\n    detail_type;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1184,
+   "question": "帮我订单金额排名前3的销售顾问",
+   "instruction": "根据数据库表结构写出对应的SQL语句",
+   "gold": "SELECT\n    e.name AS grp,\n    SUM(so.total_amount) AS total\nFROM employee e\nJOIN sales_order so ON e.employee_id = so.sales_consultant_id\nGROUP BY\n    e.name\nORDER BY\n    SUM(so.total_amount) DESC\nLIMIT 3;",
+   "raw": "SELECT\n    e.name AS grp,\n    SUM(so.total_amount) AS total\nFROM employee e\nJOIN sales_order so ON e.employee_id = so.sales_consultant_id\nGROUP BY\n    e.name\nORDER BY\n    SUM(so.total_amount) DESC\nLIMIT 3;",
+   "pred": "SELECT\n    e.name AS grp,\n    SUM(so.total_amount) AS total\nFROM employee e\nJOIN sales_order so ON e.employee_id = so.sales_consultant_id\nGROUP BY\n    e.name\nORDER BY\n    SUM(so.total_amount) DESC\nLIMIT 3;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 622,
+   "question": "帮我找出订单总金额小于47.1万的销售订单的订单总金额、销售顾问编号",
+   "instruction": "请为下面的问题生成正确的SQL",
+   "gold": "SELECT\n    total_amount,\n    sales_consultant_id\nFROM sales_order\nWHERE\n    total_amount < 47.1;",
+   "raw": "SELECT\n    total_amount,\n    sales_consultant_id\nFROM sales_order\nWHERE\n    total_amount < 47.1;",
+   "pred": "SELECT\n    total_amount,\n    sales_consultant_id\nFROM sales_order\nWHERE\n    total_amount < 47.1;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 410,
+   "question": "请分别统计每个车型类型的最高指导价",
+   "instruction": "把下面的用户问题转换成SQL",
+   "gold": "SELECT\n    model_type AS grp,\n    MAX(guide_price) AS max_val\nFROM model\nGROUP BY\n    model_type;",
+   "raw": "SELECT\n    model_type AS grp,\n    MAX(guide_price) AS max_val\nFROM model\nGROUP BY\n    model_type;",
+   "pred": "SELECT\n    model_type AS grp,\n    MAX(guide_price) AS max_val\nFROM model\nGROUP BY\n    model_type;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1481,
+   "question": "麻烦查询车型中指导价小于57.6万的记录",
+   "instruction": "请根据给定的数据库结构生成对应的SQL语句",
+   "gold": "SELECT\n    *\nFROM model\nWHERE\n    guide_price < 57.6;",
+   "raw": "SELECT\n    *\nFROM model\nWHERE\n    guide_price < 57.6;",
+   "pred": "SELECT\n    *\nFROM model\nWHERE\n    guide_price < 57.6;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 839,
+   "question": "帮我列出品牌名称是'宝马'的订单明细",
+   "instruction": "请为下面的问题生成正确的SQL",
+   "gold": "SELECT\n    *\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN inventory_vehicle iv ON m.model_id = iv.model_id\nJOIN sales_order so ON iv.vin = so.vin\nJOIN order_detail od ON so.order_id = od.order_id\nWHERE\n    b.brand_name = '宝马';",
+   "raw": "SELECT\n    *\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN inventory_vehicle iv ON m.model_id = iv.model_id\nJOIN sales_order so ON iv.vin = so.vin\nJOIN order_detail od ON so.order_id = od.order_id\nWHERE\n    b.brand_name = '宝马';",
+   "pred": "SELECT\n    *\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN inventory_vehicle iv ON m.model_id = iv.model_id\nJOIN sales_order so ON iv.vin = so.vin\nJOIN order_detail od ON so.order_id = od.order_id\nWHERE\n    b.brand_name = '宝马';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1550,
+   "question": "请列出客户对应的销售订单",
+   "instruction": "请为下面的问题生成正确的SQL",
+   "gold": "SELECT\n    cu.name,\n    so.sales_consultant_id,\n    so.total_amount\nFROM customer cu\nJOIN sales_order so ON cu.customer_id = so.customer_id;",
+   "raw": "SELECT\n    cu.name,\n    so.deposit_amount\nFROM customer cu\nJOIN sales_order so ON cu.customer_id = so.customer_id;",
+   "pred": "SELECT\n    cu.name,\n    so.deposit_amount\nFROM customer cu\nJOIN sales_order so ON cu.customer_id = so.customer_id;",
+   "em": false,
+   "ex": false
+  },
+  {
+   "idx": 1467,
+   "question": "列出客户姓名是'客户D'的销售订单",
+   "instruction": "请将下面的中文问题改写为SQL查询语句",
+   "gold": "SELECT\n    *\nFROM customer cu\nJOIN sales_order so ON cu.customer_id = so.customer_id\nWHERE\n    cu.name = '客户D';",
+   "raw": "SELECT\n    *\nFROM customer cu\nJOIN sales_order so ON cu.customer_id = so.customer_id\nWHERE\n    cu.name = '客户D';",
+   "pred": "SELECT\n    *\nFROM customer cu\nJOIN sales_order so ON cu.customer_id = so.customer_id\nWHERE\n    cu.name = '客户D';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1553,
+   "question": "请查询毛利小于15.04万的销售业绩",
+   "instruction": "请将下面的中文问题改写为SQL查询语句",
+   "gold": "SELECT\n    *\nFROM v_sales_performance\nWHERE\n    毛利 < 15.04;",
+   "raw": "SELECT\n    *\nFROM v_sales_performance\nWHERE\n    毛利 < 15.04;",
+   "pred": "SELECT\n    *\nFROM v_sales_performance\nWHERE\n    毛利 < 15.04;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 543,
+   "question": "请找出明细金额大于等于27.25万的订单明细的明细描述、明细金额",
+   "instruction": "根据数据库结构,把问题翻译成SQL",
+   "gold": "SELECT\n    description,\n    amount\nFROM order_detail\nWHERE\n    amount >= 27.25;",
+   "raw": "SELECT\n    description,\n    amount\nFROM order_detail\nWHERE\n    amount >= 27.25;",
+   "pred": "SELECT\n    description,\n    amount\nFROM order_detail\nWHERE\n    amount >= 27.25;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1091,
+   "question": "帮我查询品牌名称为'比亚迪'的客户购车意向有多少个",
+   "instruction": "请将下面的中文问题改写为SQL查询语句",
+   "gold": "SELECT\n    COUNT(*) AS cnt\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN customer_intention ci ON m.model_id = ci.model_id\nWHERE\n    b.brand_name = '比亚迪';",
+   "raw": "SELECT\n    COUNT(*) AS cnt\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN customer_intention ci ON m.model_id = ci.model_id\nWHERE\n    b.brand_name = '比亚迪';",
+   "pred": "SELECT\n    COUNT(*) AS cnt\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN customer_intention ci ON m.model_id = ci.model_id\nWHERE\n    b.brand_name = '比亚迪';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 502,
+   "question": "请查询购车总额不超过37.71万的客户价值",
+   "instruction": "根据数据库表结构写出对应的SQL语句",
+   "gold": "SELECT\n    *\nFROM v_customer_value\nWHERE\n    购车总额 <= 37.71;",
+   "raw": "SELECT\n    *\nFROM v_customer_value\nWHERE\n    购车总额 <= 37.71;",
+   "pred": "SELECT\n    *\nFROM v_customer_value\nWHERE\n    购车总额 <= 37.71;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1302,
+   "question": "麻烦查询库存状态等于'在途'的库存车辆的采购成本信息",
+   "instruction": "请根据数据库结构编写SQL查询",
+   "gold": "SELECT\n    purchase_cost\nFROM inventory_vehicle\nWHERE\n    status = '在途';",
+   "raw": "SELECT\n    purchase_cost\nFROM inventory_vehicle\nWHERE\n    status = '在途';",
+   "pred": "SELECT\n    purchase_cost\nFROM inventory_vehicle\nWHERE\n    status = '在途';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1664,
+   "question": "请找出服务类型为'贴膜服务'或'全车检查'或'常规保养'的服务订单",
+   "instruction": "根据数据库结构,把问题翻译成SQL",
+   "gold": "SELECT\n    *\nFROM service_order\nWHERE\n    service_type IN ('贴膜服务', '全车检查', '常规保养');",
+   "raw": "SELECT\n    *\nFROM service_order\nWHERE\n    service_type IN ('贴膜服务', '全车检查', '常规保养');",
+   "pred": "SELECT\n    *\nFROM service_order\nWHERE\n    service_type IN ('贴膜服务', '全车检查', '常规保养');",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1505,
+   "question": "请列出员工对应的销售订单",
+   "instruction": "根据数据库结构生成SQL",
+   "gold": "SELECT\n    e.name,\n    so.customer_id,\n    so.vin\nFROM employee e\nJOIN sales_order so ON e.employee_id = so.sales_consultant_id;",
+   "raw": "SELECT\n    e.name,\n    so.deposit_amount\nFROM employee e\nJOIN sales_order so ON e.employee_id = so.sales_consultant_id;",
+   "pred": "SELECT\n    e.name,\n    so.deposit_amount\nFROM employee e\nJOIN sales_order so ON e.employee_id = so.sales_consultant_id;",
+   "em": false,
+   "ex": false
+  },
+  {
+   "idx": 1020,
+   "question": "查询车辆VIN码是'LBV3M210XPM000020'对应多少个销售订单",
+   "instruction": "根据数据库结构,把问题翻译成SQL",
+   "gold": "SELECT\n    COUNT(*) AS cnt\nFROM inventory_vehicle iv\nJOIN sales_order so ON iv.vin = so.vin\nWHERE\n    iv.vin = 'LBV3M210XPM000020';",
+   "raw": "SELECT\n    COUNT(*) AS cnt\nFROM inventory_vehicle iv\nJOIN sales_order so ON iv.vin = so.vin\nWHERE\n    iv.vin = 'LBV3M210XPM000020';",
+   "pred": "SELECT\n    COUNT(*) AS cnt\nFROM inventory_vehicle iv\nJOIN sales_order so ON iv.vin = so.vin\nWHERE\n    iv.vin = 'LBV3M210XPM000020';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 725,
+   "question": "总明细金额排名前5的明细类型",
+   "instruction": "请根据数据库结构编写SQL查询",
+   "gold": "SELECT\n    detail_type AS grp,\n    SUM(amount) AS total\nFROM order_detail\nGROUP BY\n    detail_type\nORDER BY\n    SUM(amount) DESC\nLIMIT 5;",
+   "raw": "SELECT\n    od.detail_type AS grp,\n    SUM(od.amount) AS total\nFROM sales_order so\nJOIN order_detail od ON so.order_id = od.order_id\nGROUP BY\n    od.detail_type\nORDER BY\n    SUM(od.amount) DESC\nLIMIT 5;",
+   "pred": "SELECT\n    od.detail_type AS grp,\n    SUM(od.amount) AS total\nFROM sales_order so\nJOIN order_detail od ON so.order_id = od.order_id\nGROUP BY\n    od.detail_type\nORDER BY\n    SUM(od.amount) DESC\nLIMIT 5;",
+   "em": false,
+   "ex": false
+  },
+  {
+   "idx": 851,
+   "question": "帮我分别统计每个服务项目名称的最高项目数量",
+   "instruction": "请将下面的中文问题改写为SQL查询语句",
+   "gold": "SELECT\n    item_name AS grp,\n    MAX(quantity) AS max_val\nFROM service_detail\nGROUP BY\n    item_name;",
+   "raw": "SELECT\n    item_name AS grp,\n    MAX(quantity) AS max_val\nFROM service_detail\nGROUP BY\n    item_name;",
+   "pred": "SELECT\n    item_name AS grp,\n    MAX(quantity) AS max_val\nFROM service_detail\nGROUP BY\n    item_name;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1079,
+   "question": "麻烦查询销售业绩中平均单价小于24.16万的记录",
+   "instruction": "请根据给定的数据库结构生成对应的SQL语句",
+   "gold": "SELECT\n    *\nFROM v_sales_performance\nWHERE\n    平均单价 < 24.16;",
+   "raw": "SELECT\n    *\nFROM v_sales_performance\nWHERE\n    平均单价 < 24.16;",
+   "pred": "SELECT\n    *\nFROM v_sales_performance\nWHERE\n    平均单价 < 24.16;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1490,
+   "question": "请查询订单编号、明细金额,关联销售订单和订单明细",
+   "instruction": "请为下面的问题生成正确的SQL",
+   "gold": "SELECT\n    od.order_id,\n    od.amount\nFROM sales_order so\nJOIN order_detail od ON so.order_id = od.order_id;",
+   "raw": "SELECT\n    so.order_id,\n    od.amount\nFROM sales_order so\nJOIN order_detail od ON so.order_id = od.order_id;",
+   "pred": "SELECT\n    so.order_id,\n    od.amount\nFROM sales_order so\nJOIN order_detail od ON so.order_id = od.order_id;",
+   "em": false,
+   "ex": true
+  },
+  {
+   "idx": 1260,
+   "question": "请查询员工与销售订单的对应关系",
+   "instruction": "请根据数据库结构编写SQL查询",
+   "gold": "SELECT\n    e.name,\n    so.total_amount,\n    so.sales_consultant_id\nFROM employee e\nJOIN sales_order so ON e.employee_id = so.sales_consultant_id;",
+   "raw": "SELECT\n    e.name,\n    so.deposit_amount\nFROM employee e\nJOIN sales_order so ON e.employee_id = so.sales_consultant_id;",
+   "pred": "SELECT\n    e.name,\n    so.deposit_amount\nFROM employee e\nJOIN sales_order so ON e.employee_id = so.sales_consultant_id;",
+   "em": false,
+   "ex": false
+  },
+  {
+   "idx": 446,
+   "question": "麻烦找出性别已填写的客户价值",
+   "instruction": "根据数据库表结构写出对应的SQL语句",
+   "gold": "SELECT\n    *\nFROM v_customer_value\nWHERE\n    性别 IS NOT NULL;",
+   "raw": "SELECT\n    *\nFROM v_customer_value\nWHERE\n    性别 IS NOT NULL;",
+   "pred": "SELECT\n    *\nFROM v_customer_value\nWHERE\n    性别 IS NOT NULL;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 633,
+   "question": "帮我员工姓名等于'陈静'的车型有哪些",
+   "instruction": "根据数据库表结构写出对应的SQL语句",
+   "gold": "SELECT\n    *\nFROM employee e\nJOIN customer_intention ci ON e.employee_id = ci.follow_consultant\nJOIN model m ON ci.model_id = m.model_id\nWHERE\n    e.name = '陈静';",
+   "raw": "SELECT\n    *\nFROM employee e\nJOIN customer_intention ci ON e.employee_id = ci.follow_consultant\nJOIN model m ON ci.model_id = m.model_id\nWHERE\n    e.name = '陈静';",
+   "pred": "SELECT\n    *\nFROM employee e\nJOIN customer_intention ci ON e.employee_id = ci.follow_consultant\nJOIN model m ON ci.model_id = m.model_id\nWHERE\n    e.name = '陈静';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1113,
+   "question": "查询订单数大于2.91的销售业绩记录中的平均单价、毛利",
+   "instruction": "把下面的用户问题转换成SQL",
+   "gold": "SELECT\n    平均单价,\n    毛利\nFROM v_sales_performance\nWHERE\n    订单数 > 2.91;",
+   "raw": "SELECT\n    平均单价,\n    毛利\nFROM v_sales_performance\nWHERE\n    订单数 > 2.91;",
+   "pred": "SELECT\n    平均单价,\n    毛利\nFROM v_sales_performance\nWHERE\n    订单数 > 2.91;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1441,
+   "question": "请查询品牌名称等于'宝马'所对应的订单明细",
+   "instruction": "根据数据库表结构写出对应的SQL语句",
+   "gold": "SELECT\n    *\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN inventory_vehicle iv ON m.model_id = iv.model_id\nJOIN sales_order so ON iv.vin = so.vin\nJOIN order_detail od ON so.order_id = od.order_id\nWHERE\n    b.brand_name = '宝马';",
+   "raw": "SELECT\n    *\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN inventory_vehicle iv ON m.model_id = iv.model_id\nJOIN sales_order so ON iv.vin = so.vin\nJOIN order_detail od ON so.order_id = od.order_id\nWHERE\n    b.brand_name = '宝马';",
+   "pred": "SELECT\n    *\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN inventory_vehicle iv ON m.model_id = iv.model_id\nJOIN sales_order so ON iv.vin = so.vin\nJOIN order_detail od ON so.order_id = od.order_id\nWHERE\n    b.brand_name = '宝马';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 676,
+   "question": "找出销售额高于58.35万的销售业绩",
+   "instruction": "根据数据库结构,把问题翻译成SQL",
+   "gold": "SELECT\n    工号,\n    销售顾问\nFROM v_sales_performance\nWHERE\n    销售额 > 58.35;",
+   "raw": "SELECT\n    *\nFROM v_sales_performance\nWHERE\n    销售额 > 58.35;",
+   "pred": "SELECT\n    *\nFROM v_sales_performance\nWHERE\n    销售额 > 58.35;",
+   "em": false,
+   "ex": false
+  },
+  {
+   "idx": 1063,
+   "question": "请查询首次到店日期在'2025-12-01'和'2026-02-05'之间的客户",
+   "instruction": "把下面的用户问题转换成SQL",
+   "gold": "SELECT\n    *\nFROM customer\nWHERE\n    first_visit_date BETWEEN '2025-12-01' AND '2026-02-05';",
+   "raw": "SELECT\n    *\nFROM customer\nWHERE\n    first_visit_date BETWEEN '2025-12-01' AND '2026-02-05';",
+   "pred": "SELECT\n    *\nFROM customer\nWHERE\n    first_visit_date BETWEEN '2025-12-01' AND '2026-02-05';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 152,
+   "question": "麻烦统计各明细类型的最低明细金额",
+   "instruction": "请根据给定的数据库结构生成对应的SQL语句",
+   "gold": "SELECT\n    detail_type AS grp,\n    MIN(amount) AS min_val\nFROM order_detail\nGROUP BY\n    detail_type;",
+   "raw": "SELECT\n    detail_type AS grp,\n    MIN(amount) AS min_val\nFROM order_detail\nGROUP BY\n    detail_type;",
+   "pred": "SELECT\n    detail_type AS grp,\n    MIN(amount) AS min_val\nFROM order_detail\nGROUP BY\n    detail_type;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1497,
+   "question": "帮我列出品牌对应的车型",
+   "instruction": "根据数据库表结构写出对应的SQL语句",
+   "gold": "SELECT\n    b.brand_name,\n    m.model_type,\n    m.year\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id;",
+   "raw": "SELECT\n    b.brand_name,\n    m.config_name\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id;",
+   "pred": "SELECT\n    b.brand_name,\n    m.config_name\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id;",
+   "em": false,
+   "ex": false
+  },
+  {
+   "idx": 1585,
+   "question": "销售额排名前3的销售顾问",
+   "instruction": "根据数据库表结构写出对应的SQL语句",
+   "gold": "SELECT\n    销售顾问 AS grp,\n    销售额\nFROM v_sales_performance\nORDER BY\n    销售额 DESC\nLIMIT 3;",
+   "raw": "SELECT\n    销售顾问 AS grp,\n    销售额\nFROM v_sales_performance\nORDER BY\n    销售额 DESC\nLIMIT 3;",
+   "pred": "SELECT\n    销售顾问 AS grp,\n    销售额\nFROM v_sales_performance\nORDER BY\n    销售额 DESC\nLIMIT 3;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1775,
+   "question": "请查询订单数低于1.66的销售业绩的销售顾问",
+   "instruction": "请将下面的中文问题改写为SQL查询语句",
+   "gold": "SELECT\n    销售顾问\nFROM v_sales_performance\nWHERE\n    订单数 < 1.66;",
+   "raw": "SELECT\n    销售顾问\nFROM v_sales_performance\nWHERE\n    订单数 < 1.66;",
+   "pred": "SELECT\n    销售顾问\nFROM v_sales_performance\nWHERE\n    订单数 < 1.66;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 422,
+   "question": "麻烦查询各个岗位角色的记录数",
+   "instruction": "根据数据库结构,把问题翻译成SQL",
+   "gold": "SELECT\n    role AS grp,\n    COUNT(*)\nFROM employee\nGROUP BY\n    role;",
+   "raw": "SELECT\n    role AS grp,\n    COUNT(*)\nFROM employee\nGROUP BY\n    role;",
+   "pred": "SELECT\n    role AS grp,\n    COUNT(*)\nFROM employee\nGROUP BY\n    role;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1411,
+   "question": "麻烦查询车型表中都有哪些年款",
+   "instruction": "你是数据库专家,请根据数据库结构生成SQL",
+   "gold": "SELECT DISTINCT\n    year\nFROM model;",
+   "raw": "SELECT DISTINCT\n    year\nFROM model;",
+   "pred": "SELECT DISTINCT\n    year\nFROM model;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1541,
+   "question": "麻烦查询订单总金额在22.80和33.50范围内的销售订单记录中的客户编号",
+   "instruction": "你是数据库专家,请根据数据库结构生成SQL",
+   "gold": "SELECT\n    customer_id\nFROM sales_order\nWHERE\n    total_amount BETWEEN 22.80 AND 33.50;",
+   "raw": "SELECT\n    customer_id\nFROM sales_order\nWHERE\n    total_amount BETWEEN 22.80 AND 33.50;",
+   "pred": "SELECT\n    customer_id\nFROM sales_order\nWHERE\n    total_amount BETWEEN 22.80 AND 33.50;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 959,
+   "question": "请查询品牌名称等于'宝马'的客户购车意向中客户编号",
+   "instruction": "请根据数据库结构编写SQL查询",
+   "gold": "SELECT\n    ci.customer_id\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN customer_intention ci ON m.model_id = ci.model_id\nWHERE\n    b.brand_name = '宝马';",
+   "raw": "SELECT\n    ci.customer_id\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN customer_intention ci ON m.model_id = ci.model_id\nWHERE\n    b.brand_name = '宝马';",
+   "pred": "SELECT\n    ci.customer_id\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN customer_intention ci ON m.model_id = ci.model_id\nWHERE\n    b.brand_name = '宝马';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1452,
+   "question": "帮我查询所有订单状态等于'已取消'的销售订单",
+   "instruction": "请将下面的中文问题改写为SQL查询语句",
+   "gold": "SELECT\n    *\nFROM sales_order\nWHERE\n    order_status = '已取消';",
+   "raw": "SELECT\n    *\nFROM sales_order\nWHERE\n    order_status = '已取消';",
+   "pred": "SELECT\n    *\nFROM sales_order\nWHERE\n    order_status = '已取消';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1702,
+   "question": "麻烦查看服务订单表一共有哪些车辆VIN码",
+   "instruction": "请根据数据库结构编写SQL查询",
+   "gold": "SELECT DISTINCT\n    vin\nFROM service_order;",
+   "raw": "SELECT DISTINCT\n    vin\nFROM service_order;",
+   "pred": "SELECT DISTINCT\n    vin\nFROM service_order;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1785,
+   "question": "请列出品牌是'丰田'的库存汇总",
+   "instruction": "请根据数据库结构编写SQL查询",
+   "gold": "SELECT\n    *\nFROM v_inventory_summary\nWHERE\n    品牌 = '丰田';",
+   "raw": "SELECT\n    *\nFROM v_inventory_summary\nWHERE\n    品牌 = '丰田';",
+   "pred": "SELECT\n    *\nFROM v_inventory_summary\nWHERE\n    品牌 = '丰田';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1336,
+   "question": "查询品牌名称、车型编号,需要关联品牌和库存车辆",
+   "instruction": "请根据给定的数据库结构生成对应的SQL语句",
+   "gold": "SELECT\n    b.brand_name,\n    iv.model_id\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN inventory_vehicle iv ON m.model_id = iv.model_id;",
+   "raw": "SELECT\n    b.brand_name,\n    iv.model_id\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN inventory_vehicle iv ON m.model_id = iv.model_id;",
+   "pred": "SELECT\n    b.brand_name,\n    iv.model_id\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN inventory_vehicle iv ON m.model_id = iv.model_id;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 303,
+   "question": "麻烦查询总库存排名前5的品牌",
+   "instruction": "请根据给定的数据库结构生成对应的SQL语句",
+   "gold": "SELECT\n    品牌 AS grp,\n    总库存\nFROM v_inventory_summary\nORDER BY\n    总库存 DESC\nLIMIT 5;",
+   "raw": "SELECT\n    品牌 AS grp,\n    总库存\nFROM v_inventory_summary\nORDER BY\n    总库存 DESC\nLIMIT 5;",
+   "pred": "SELECT\n    品牌 AS grp,\n    总库存\nFROM v_inventory_summary\nORDER BY\n    总库存 DESC\nLIMIT 5;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1088,
+   "question": "请查询品牌中品牌名称是'宝马'的记录",
+   "instruction": "你是数据库专家,请根据数据库结构生成SQL",
+   "gold": "SELECT\n    *\nFROM brand\nWHERE\n    brand_name = '宝马';",
+   "raw": "SELECT\n    *\nFROM brand\nWHERE\n    brand_name = '宝马';",
+   "pred": "SELECT\n    *\nFROM brand\nWHERE\n    brand_name = '宝马';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 435,
+   "question": "按库存状态分组统计最高零售价",
+   "instruction": "你是数据库专家,请根据数据库结构生成SQL",
+   "gold": "SELECT\n    status AS grp,\n    MAX(retail_price) AS max_val\nFROM inventory_vehicle\nGROUP BY\n    status;",
+   "raw": "SELECT\n    status AS grp,\n    MAX(retail_price) AS max_val\nFROM inventory_vehicle\nGROUP BY\n    status;",
+   "pred": "SELECT\n    status AS grp,\n    MAX(retail_price) AS max_val\nFROM inventory_vehicle\nGROUP BY\n    status;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1776,
+   "question": "麻烦找出服务类型为'首保+全车检查'的服务订单",
+   "instruction": "请为下面的问题生成正确的SQL",
+   "gold": "SELECT\n    *\nFROM service_order\nWHERE\n    service_type = '首保+全车检查';",
+   "raw": "SELECT\n    *\nFROM service_order\nWHERE\n    service_type = '首保+全车检查';",
+   "pred": "SELECT\n    *\nFROM service_order\nWHERE\n    service_type = '首保+全车检查';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 843,
+   "question": "请最高零售价排名前3的库存状态",
+   "instruction": "根据数据库表结构写出对应的SQL语句",
+   "gold": "SELECT\n    status AS grp,\n    MAX(retail_price) AS max_val\nFROM inventory_vehicle\nGROUP BY\n    status\nORDER BY\n    MAX(retail_price) DESC\nLIMIT 3;",
+   "raw": "SELECT\n    status AS grp,\n    MAX(retail_price) AS max_val\nFROM inventory_vehicle\nGROUP BY\n    status\nORDER BY\n    MAX(retail_price) DESC\nLIMIT 3;",
+   "pred": "SELECT\n    status AS grp,\n    MAX(retail_price) AS max_val\nFROM inventory_vehicle\nGROUP BY\n    status\nORDER BY\n    MAX(retail_price) DESC\nLIMIT 3;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 119,
+   "question": "帮我找出服务类型等于'常规保养'、服务总费用小于等于0.21万的服务订单的服务状态",
+   "instruction": "把下面的用户问题转换成SQL",
+   "gold": "SELECT\n    status\nFROM service_order\nWHERE\n    service_type = '常规保养'\n    AND total_cost <= 0.21;",
+   "raw": "SELECT\n    status\nFROM service_order\nWHERE\n    service_type = '常规保养'\n    AND total_cost <= 0.21;",
+   "pred": "SELECT\n    status\nFROM service_order\nWHERE\n    service_type = '常规保养'\n    AND total_cost <= 0.21;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1578,
+   "question": "请查询总库存高于2.41的库存汇总",
+   "instruction": "请根据给定的数据库结构生成对应的SQL语句",
+   "gold": "SELECT\n    *\nFROM v_inventory_summary\nWHERE\n    总库存 > 2.41;",
+   "raw": "SELECT\n    *\nFROM v_inventory_summary\nWHERE\n    总库存 > 2.41;",
+   "pred": "SELECT\n    *\nFROM v_inventory_summary\nWHERE\n    总库存 > 2.41;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 715,
+   "question": "统计各订单状态,只保留数量大于4的组",
+   "instruction": "你是数据库专家,请根据数据库结构生成SQL",
+   "gold": "SELECT\n    order_status AS grp,\n    COUNT(*)\nFROM sales_order\nGROUP BY\n    order_status\nHAVING\n    COUNT(*) > 4;",
+   "raw": "SELECT\n    order_status AS grp,\n    COUNT(*)\nFROM sales_order\nGROUP BY\n    order_status\nHAVING\n    COUNT(*) > 4;",
+   "pred": "SELECT\n    order_status AS grp,\n    COUNT(*)\nFROM sales_order\nGROUP BY\n    order_status\nHAVING\n    COUNT(*) > 4;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1287,
+   "question": "请查询销售订单表的所有字段",
+   "instruction": "请将下面的中文问题改写为SQL查询语句",
+   "gold": "SELECT\n    *\nFROM sales_order;",
+   "raw": "SELECT\n    *\nFROM sales_order;",
+   "pred": "SELECT\n    *\nFROM sales_order;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 853,
+   "question": "请统计各明细类型,只保留明细金额合计大于29.05万的组",
+   "instruction": "请为下面的问题生成正确的SQL",
+   "gold": "SELECT\n    detail_type AS grp,\n    SUM(amount)\nFROM order_detail\nGROUP BY\n    detail_type\nHAVING\n    SUM(amount) > 29.05;",
+   "raw": "SELECT\n    detail_type AS grp,\n    SUM(amount)\nFROM order_detail\nGROUP BY\n    detail_type\nHAVING\n    SUM(amount) > 29.05;",
+   "pred": "SELECT\n    detail_type AS grp,\n    SUM(amount)\nFROM order_detail\nGROUP BY\n    detail_type\nHAVING\n    SUM(amount) > 29.05;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 954,
+   "question": "麻烦查询客户姓名是'客户K'对应多少个订单明细",
+   "instruction": "请将下面的中文问题改写为SQL查询语句",
+   "gold": "SELECT\n    COUNT(*) AS cnt\nFROM customer cu\nJOIN sales_order so ON cu.customer_id = so.customer_id\nJOIN order_detail od ON so.order_id = od.order_id\nWHERE\n    cu.name = '客户K';",
+   "raw": "SELECT\n    COUNT(*) AS cnt\nFROM customer cu\nJOIN sales_order so ON cu.customer_id = so.customer_id\nJOIN order_detail od ON so.order_id = od.order_id\nWHERE\n    cu.name = '客户K';",
+   "pred": "SELECT\n    COUNT(*) AS cnt\nFROM customer cu\nJOIN sales_order so ON cu.customer_id = so.customer_id\nJOIN order_detail od ON so.order_id = od.order_id\nWHERE\n    cu.name = '客户K';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 254,
+   "question": "请查询安全库存表中都有哪些安全库存阈值",
+   "instruction": "根据数据库表结构写出对应的SQL语句",
+   "gold": "SELECT DISTINCT\n    threshold\nFROM safety_stock;",
+   "raw": "SELECT DISTINCT\n    threshold\nFROM safety_stock;",
+   "pred": "SELECT DISTINCT\n    threshold\nFROM safety_stock;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1485,
+   "question": "麻烦查询服务订单中服务状态是'已完成'的记录",
+   "instruction": "把下面的用户问题转换成SQL",
+   "gold": "SELECT\n    *\nFROM service_order\nWHERE\n    status = '已完成';",
+   "raw": "SELECT\n    *\nFROM service_order\nWHERE\n    status = '已完成';",
+   "pred": "SELECT\n    *\nFROM service_order\nWHERE\n    status = '已完成';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1522,
+   "question": "请查询每个明细类型对应的个数",
+   "instruction": "请将下面的中文问题改写为SQL查询语句",
+   "gold": "SELECT\n    detail_type AS grp,\n    COUNT(*)\nFROM order_detail\nGROUP BY\n    detail_type;",
+   "raw": "SELECT\n    od.detail_type AS grp,\n    COUNT(*) AS cnt\nFROM sales_order so\nJOIN order_detail od ON so.order_id = od.order_id\nGROUP BY\n    od.detail_type;",
+   "pred": "SELECT\n    od.detail_type AS grp,\n    COUNT(*) AS cnt\nFROM sales_order so\nJOIN order_detail od ON so.order_id = od.order_id\nGROUP BY\n    od.detail_type;",
+   "em": false,
+   "ex": false
+  },
+  {
+   "idx": 284,
+   "question": "请按个数从高到低排列,取前3个库存状态",
+   "instruction": "请根据给定的数据库结构生成对应的SQL语句",
+   "gold": "SELECT\n    status AS grp,\n    COUNT(*) AS cnt\nFROM inventory_vehicle\nGROUP BY\n    status\nORDER BY\n    COUNT(*) DESC\nLIMIT 3;",
+   "raw": "SELECT\n    status AS grp,\n    COUNT(*) AS cnt\nFROM inventory_vehicle\nGROUP BY\n    status\nORDER BY\n    COUNT(*) DESC\nLIMIT 3;",
+   "pred": "SELECT\n    status AS grp,\n    COUNT(*) AS cnt\nFROM inventory_vehicle\nGROUP BY\n    status\nORDER BY\n    COUNT(*) DESC\nLIMIT 3;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1562,
+   "question": "请查询车系名称是'汉兰达'所对应的订单明细",
+   "instruction": "根据数据库结构,把问题翻译成SQL",
+   "gold": "SELECT\n    *\nFROM model m\nJOIN inventory_vehicle iv ON m.model_id = iv.model_id\nJOIN sales_order so ON iv.vin = so.vin\nJOIN order_detail od ON so.order_id = od.order_id\nWHERE\n    m.series_name = '汉兰达';",
+   "raw": "SELECT\n    *\nFROM model m\nJOIN inventory_vehicle iv ON m.model_id = iv.model_id\nJOIN sales_order so ON iv.vin = so.vin\nJOIN order_detail od ON so.order_id = od.order_id\nWHERE\n    m.series_name = '汉兰达';",
+   "pred": "SELECT\n    *\nFROM model m\nJOIN inventory_vehicle iv ON m.model_id = iv.model_id\nJOIN sales_order so ON iv.vin = so.vin\nJOIN order_detail od ON so.order_id = od.order_id\nWHERE\n    m.series_name = '汉兰达';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 669,
+   "question": "帮我查询库存车辆中库存状态属于'已售出'或'已锁定'或'在途'的记录",
+   "instruction": "把下面的用户问题转换成SQL",
+   "gold": "SELECT\n    *\nFROM inventory_vehicle\nWHERE\n    status IN ('已售出', '已锁定', '在途');",
+   "raw": "SELECT\n    *\nFROM inventory_vehicle\nWHERE\n    status IN ('已售出', '已锁定', '在途');",
+   "pred": "SELECT\n    *\nFROM inventory_vehicle\nWHERE\n    status IN ('已售出', '已锁定', '在途');",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 799,
+   "question": "帮我查询个数最高的前5个订单状态",
+   "instruction": "请为下面的问题生成正确的SQL",
+   "gold": "SELECT\n    order_status AS grp,\n    COUNT(*) AS cnt\nFROM sales_order\nGROUP BY\n    order_status\nORDER BY\n    COUNT(*) DESC\nLIMIT 5;",
+   "raw": "SELECT\n    so.order_status AS grp,\n    COUNT(*) AS cnt\nFROM inventory_vehicle iv\nJOIN sales_order so ON iv.vin = so.vin\nGROUP BY\n    so.order_status\nORDER BY\n    COUNT(*) DESC\nLIMIT 5;",
+   "pred": "SELECT\n    so.order_status AS grp,\n    COUNT(*) AS cnt\nFROM inventory_vehicle iv\nJOIN sales_order so ON iv.vin = so.vin\nGROUP BY\n    so.order_status\nORDER BY\n    COUNT(*) DESC\nLIMIT 5;",
+   "em": false,
+   "ex": true
+  },
+  {
+   "idx": 677,
+   "question": "麻烦列出定金小于5.14万的销售订单",
+   "instruction": "根据数据库表结构写出对应的SQL语句",
+   "gold": "SELECT\n    *\nFROM sales_order\nWHERE\n    deposit_amount < 5.14;",
+   "raw": "SELECT\n    *\nFROM sales_order\nWHERE\n    deposit_amount < 5.14;",
+   "pred": "SELECT\n    *\nFROM sales_order\nWHERE\n    deposit_amount < 5.14;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 707,
+   "question": "按客户汇总记录数",
+   "instruction": "请将下面的中文问题改写为SQL查询语句",
+   "gold": "SELECT\n    cu.name AS grp,\n    COUNT(*) AS cnt\nFROM customer cu\nJOIN customer_intention ci ON cu.customer_id = ci.customer_id\nJOIN model m ON ci.model_id = m.model_id\nGROUP BY\n    cu.name;",
+   "raw": "SELECT\n    cu.name AS grp,\n    COUNT(*) AS cnt\nFROM customer cu\nJOIN customer_intention ci ON cu.customer_id = ci.customer_id\nGROUP BY\n    cu.name;",
+   "pred": "SELECT\n    cu.name AS grp,\n    COUNT(*) AS cnt\nFROM customer cu\nJOIN customer_intention ci ON cu.customer_id = ci.customer_id\nGROUP BY\n    cu.name;",
+   "em": false,
+   "ex": true
+  },
+  {
+   "idx": 1625,
+   "question": "查询数量大于2的性别",
+   "instruction": "根据数据库表结构写出对应的SQL语句",
+   "gold": "SELECT\n    gender AS grp,\n    COUNT(*)\nFROM customer\nGROUP BY\n    gender\nHAVING\n    COUNT(*) > 2;",
+   "raw": "SELECT\n    gender AS grp,\n    COUNT(*)\nFROM customer\nGROUP BY\n    gender\nHAVING\n    COUNT(*) > 2;",
+   "pred": "SELECT\n    gender AS grp,\n    COUNT(*)\nFROM customer\nGROUP BY\n    gender\nHAVING\n    COUNT(*) > 2;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 411,
+   "question": "帮我查询品牌、客户购车意向之间的关联信息",
+   "instruction": "根据数据库结构,把问题翻译成SQL",
+   "gold": "SELECT\n    b.brand_name,\n    ci.remark\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN customer_intention ci ON m.model_id = ci.model_id;",
+   "raw": "SELECT\n    b.brand_name,\n    ci.intention_level\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN customer_intention ci ON m.model_id = ci.model_id;",
+   "pred": "SELECT\n    b.brand_name,\n    ci.intention_level\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN customer_intention ci ON m.model_id = ci.model_id;",
+   "em": false,
+   "ex": false
+  },
+  {
+   "idx": 666,
+   "question": "请查询所有员工姓名是'孙明'的员工",
+   "instruction": "请根据给定的数据库结构生成对应的SQL语句",
+   "gold": "SELECT\n    *\nFROM employee\nWHERE\n    name = '孙明';",
+   "raw": "SELECT\n    *\nFROM employee\nWHERE\n    name = '孙明';",
+   "pred": "SELECT\n    *\nFROM employee\nWHERE\n    name = '孙明';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 874,
+   "question": "帮我查询品牌名称属于'宝马'或'丰田'或'大众'的品牌的品牌名称",
+   "instruction": "根据数据库表结构写出对应的SQL语句",
+   "gold": "SELECT\n    brand_name\nFROM brand\nWHERE\n    brand_name IN ('宝马', '丰田', '大众');",
+   "raw": "SELECT\n    brand_name\nFROM brand\nWHERE\n    brand_name IN ('宝马', '丰田', '大众');",
+   "pred": "SELECT\n    brand_name\nFROM brand\nWHERE\n    brand_name IN ('宝马', '丰田', '大众');",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 848,
+   "question": "请查询客户中客户姓名等于'客户C'、性别为'M'的记录",
+   "instruction": "根据数据库结构,把问题翻译成SQL",
+   "gold": "SELECT\n    *\nFROM customer\nWHERE\n    name = '客户C'\n    AND gender = 'M';",
+   "raw": "SELECT\n    *\nFROM customer\nWHERE\n    name = '客户C'\n    AND gender = 'M';",
+   "pred": "SELECT\n    *\nFROM customer\nWHERE\n    name = '客户C'\n    AND gender = 'M';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 648,
+   "question": "请查询数量排名前4的订单状态",
+   "instruction": "请根据给定的数据库结构生成对应的SQL语句",
+   "gold": "SELECT\n    order_status AS grp,\n    COUNT(*) AS cnt\nFROM sales_order\nGROUP BY\n    order_status\nORDER BY\n    COUNT(*) DESC\nLIMIT 4;",
+   "raw": "SELECT\n    so.order_status AS grp,\n    COUNT(*) AS cnt\nFROM inventory_vehicle iv\nJOIN sales_order so ON iv.vin = so.vin\nGROUP BY\n    so.order_status\nORDER BY\n    COUNT(*) DESC\nLIMIT 4;",
+   "pred": "SELECT\n    so.order_status AS grp,\n    COUNT(*) AS cnt\nFROM inventory_vehicle iv\nJOIN sales_order so ON iv.vin = so.vin\nGROUP BY\n    so.order_status\nORDER BY\n    COUNT(*) DESC\nLIMIT 4;",
+   "em": false,
+   "ex": true
+  },
+  {
+   "idx": 1162,
+   "question": "请列出明细金额高于36.52万的订单明细",
+   "instruction": "根据数据库表结构写出对应的SQL语句",
+   "gold": "SELECT\n    *\nFROM order_detail\nWHERE\n    amount > 36.52;",
+   "raw": "SELECT\n    *\nFROM order_detail\nWHERE\n    amount > 36.52;",
+   "pred": "SELECT\n    *\nFROM order_detail\nWHERE\n    amount > 36.52;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 438,
+   "question": "麻烦查询明细类型等于'装饰'的订单明细记录中的订单编号、明细描述",
+   "instruction": "请根据数据库结构编写SQL查询",
+   "gold": "SELECT\n    order_id,\n    description\nFROM order_detail\nWHERE\n    detail_type = '装饰';",
+   "raw": "SELECT\n    order_id,\n    description\nFROM order_detail\nWHERE\n    detail_type = '装饰';",
+   "pred": "SELECT\n    order_id,\n    description\nFROM order_detail\nWHERE\n    detail_type = '装饰';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1777,
+   "question": "请找出服务状态是'待处理'的服务订单的服务状态",
+   "instruction": "根据数据库结构,把问题翻译成SQL",
+   "gold": "SELECT\n    status\nFROM service_order\nWHERE\n    status = '待处理';",
+   "raw": "SELECT\n    status\nFROM service_order\nWHERE\n    status = '待处理';",
+   "pred": "SELECT\n    status\nFROM service_order\nWHERE\n    status = '待处理';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 833,
+   "question": "请查询入职日期在'2021-03-15'和'2022-04-05'范围内的员工的直属上级编号、所属部门",
+   "instruction": "你是数据库专家,请根据数据库结构生成SQL",
+   "gold": "SELECT\n    supervisor_id,\n    department\nFROM employee\nWHERE\n    hire_date BETWEEN '2021-03-15' AND '2022-04-05';",
+   "raw": "SELECT\n    supervisor_id,\n    department\nFROM employee\nWHERE\n    hire_date BETWEEN '2021-03-15' AND '2022-04-05';",
+   "pred": "SELECT\n    supervisor_id,\n    department\nFROM employee\nWHERE\n    hire_date BETWEEN '2021-03-15' AND '2022-04-05';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 469,
+   "question": "请最高服务总费用排名前5的服务类型",
+   "instruction": "请为下面的问题生成正确的SQL",
+   "gold": "SELECT\n    service_type AS grp,\n    MAX(total_cost) AS max_val\nFROM service_order\nGROUP BY\n    service_type\nORDER BY\n    MAX(total_cost) DESC\nLIMIT 5;",
+   "raw": "SELECT\n    service_type AS grp,\n    MAX(total_cost) AS max_val\nFROM service_order\nGROUP BY\n    service_type\nORDER BY\n    MAX(total_cost) DESC\nLIMIT 5;",
+   "pred": "SELECT\n    service_type AS grp,\n    MAX(total_cost) AS max_val\nFROM service_order\nGROUP BY\n    service_type\nORDER BY\n    MAX(total_cost) DESC\nLIMIT 5;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 418,
+   "question": "麻烦列出品牌等于'比亚迪'的库存汇总",
+   "instruction": "把下面的用户问题转换成SQL",
+   "gold": "SELECT\n    *\nFROM v_inventory_summary\nWHERE\n    品牌 = '比亚迪';",
+   "raw": "SELECT\n    *\nFROM v_inventory_summary\nWHERE\n    品牌 = '比亚迪';",
+   "pred": "SELECT\n    *\nFROM v_inventory_summary\nWHERE\n    品牌 = '比亚迪';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 82,
+   "question": "请按服务状态分组统计最低服务总费用",
+   "instruction": "请根据数据库结构编写SQL查询",
+   "gold": "SELECT\n    status AS grp,\n    MIN(total_cost) AS min_val\nFROM service_order\nGROUP BY\n    status;",
+   "raw": "SELECT\n    status AS grp,\n    MIN(total_cost) AS min_val\nFROM service_order\nGROUP BY\n    status;",
+   "pred": "SELECT\n    status AS grp,\n    MIN(total_cost) AS min_val\nFROM service_order\nGROUP BY\n    status;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1535,
+   "question": "请查询品牌名称等于'宝马'的库存车辆中零售价",
+   "instruction": "根据数据库结构生成SQL",
+   "gold": "SELECT\n    iv.retail_price\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN inventory_vehicle iv ON m.model_id = iv.model_id\nWHERE\n    b.brand_name = '宝马';",
+   "raw": "SELECT\n    iv.retail_price\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN inventory_vehicle iv ON m.model_id = iv.model_id\nWHERE\n    b.brand_name = '宝马';",
+   "pred": "SELECT\n    iv.retail_price\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN inventory_vehicle iv ON m.model_id = iv.model_id\nWHERE\n    b.brand_name = '宝马';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 461,
+   "question": "请按总库存从高到低排序,取前4个品牌",
+   "instruction": "根据数据库结构,把问题翻译成SQL",
+   "gold": "SELECT\n    品牌 AS grp,\n    总库存\nFROM v_inventory_summary\nORDER BY\n    总库存 DESC\nLIMIT 4;",
+   "raw": "SELECT\n    品牌 AS grp,\n    总库存\nFROM v_inventory_summary\nORDER BY\n    总库存 DESC\nLIMIT 4;",
+   "pred": "SELECT\n    品牌 AS grp,\n    总库存\nFROM v_inventory_summary\nORDER BY\n    总库存 DESC\nLIMIT 4;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1560,
+   "question": "请查询库存汇总中已售数量在0和2范围内的记录",
+   "instruction": "把下面的用户问题转换成SQL",
+   "gold": "SELECT\n    *\nFROM v_inventory_summary\nWHERE\n    已售数量 BETWEEN 0 AND 2;",
+   "raw": "SELECT\n    *\nFROM v_inventory_summary\nWHERE\n    已售数量 BETWEEN 0 AND 2;",
+   "pred": "SELECT\n    *\nFROM v_inventory_summary\nWHERE\n    已售数量 BETWEEN 0 AND 2;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 39,
+   "question": "麻烦查询库存汇总的年款、车系",
+   "instruction": "根据数据库表结构写出对应的SQL语句",
+   "gold": "SELECT\n    年款,\n    车系\nFROM v_inventory_summary;",
+   "raw": "SELECT\n    年款,\n    车系\nFROM v_inventory_summary;",
+   "pred": "SELECT\n    年款,\n    车系\nFROM v_inventory_summary;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1772,
+   "question": "查询服务次数在0和1范围内的客户价值",
+   "instruction": "请将下面的中文问题改写为SQL查询语句",
+   "gold": "SELECT\n    *\nFROM v_customer_value\nWHERE\n    服务次数 BETWEEN 0 AND 1;",
+   "raw": "SELECT\n    *\nFROM v_customer_value\nWHERE\n    服务次数 BETWEEN 0 AND 1;",
+   "pred": "SELECT\n    *\nFROM v_customer_value\nWHERE\n    服务次数 BETWEEN 0 AND 1;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 530,
+   "question": "帮我查询品牌、销售订单之间的关联信息",
+   "instruction": "把下面的用户问题转换成SQL",
+   "gold": "SELECT\n    b.brand_name,\n    so.delivery_time\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN inventory_vehicle iv ON m.model_id = iv.model_id\nJOIN sales_order so ON iv.vin = so.vin;",
+   "raw": "SELECT\n    b.brand_name,\n    so.deposit_amount\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN inventory_vehicle iv ON m.model_id = iv.model_id\nJOIN sales_order so ON iv.vin = so.vin;",
+   "pred": "SELECT\n    b.brand_name,\n    so.deposit_amount\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN inventory_vehicle iv ON m.model_id = iv.model_id\nJOIN sales_order so ON iv.vin = so.vin;",
+   "em": false,
+   "ex": false
+  },
+  {
+   "idx": 1728,
+   "question": "帮我找出明细类型为'保险'的订单明细的明细金额",
+   "instruction": "你是数据库专家,请根据数据库结构生成SQL",
+   "gold": "SELECT\n    amount\nFROM order_detail\nWHERE\n    detail_type = '保险';",
+   "raw": "SELECT\n    amount\nFROM order_detail\nWHERE\n    detail_type = '保险';",
+   "pred": "SELECT\n    amount\nFROM order_detail\nWHERE\n    detail_type = '保险';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1035,
+   "question": "查询品牌中品牌名称为'大众'的记录",
+   "instruction": "请将下面的中文问题改写为SQL查询语句",
+   "gold": "SELECT\n    *\nFROM brand\nWHERE\n    brand_name = '大众';",
+   "raw": "SELECT\n    *\nFROM brand\nWHERE\n    brand_name = '大众';",
+   "pred": "SELECT\n    *\nFROM brand\nWHERE\n    brand_name = '大众';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 653,
+   "question": "查询最低服务总费用最高的前5个服务状态",
+   "instruction": "根据数据库结构生成SQL",
+   "gold": "SELECT\n    status AS grp,\n    MIN(total_cost) AS min_val\nFROM service_order\nGROUP BY\n    status\nORDER BY\n    MIN(total_cost) ASC\nLIMIT 5;",
+   "raw": "SELECT\n    status AS grp,\n    MIN(total_cost) AS min_val\nFROM service_order\nGROUP BY\n    status\nORDER BY\n    MIN(total_cost) ASC\nLIMIT 5;",
+   "pred": "SELECT\n    status AS grp,\n    MIN(total_cost) AS min_val\nFROM service_order\nGROUP BY\n    status\nORDER BY\n    MIN(total_cost) ASC\nLIMIT 5;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1581,
+   "question": "请客户姓名为'客户E'的服务订单有哪些",
+   "instruction": "根据数据库表结构写出对应的SQL语句",
+   "gold": "SELECT\n    *\nFROM customer cu\nJOIN service_order sv ON cu.customer_id = sv.customer_id\nWHERE\n    cu.name = '客户E';",
+   "raw": "SELECT\n    *\nFROM customer cu\nJOIN service_order sv ON cu.customer_id = sv.customer_id\nWHERE\n    cu.name = '客户E';",
+   "pred": "SELECT\n    *\nFROM customer cu\nJOIN service_order sv ON cu.customer_id = sv.customer_id\nWHERE\n    cu.name = '客户E';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1167,
+   "question": "麻烦查询指导价高于26.15万的库存汇总记录中的指导价、车型编号",
+   "instruction": "请为下面的问题生成正确的SQL",
+   "gold": "SELECT\n    指导价,\n    model_id\nFROM v_inventory_summary\nWHERE\n    指导价 > 26.15;",
+   "raw": "SELECT\n    指导价,\n    model_id\nFROM v_inventory_summary\nWHERE\n    指导价 > 26.15;",
+   "pred": "SELECT\n    指导价,\n    model_id\nFROM v_inventory_summary\nWHERE\n    指导价 > 26.15;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1647,
+   "question": "帮我列出客户姓名等于'客户O'的品牌",
+   "instruction": "请根据给定的数据库结构生成对应的SQL语句",
+   "gold": "SELECT\n    *\nFROM customer cu\nJOIN customer_intention ci ON cu.customer_id = ci.customer_id\nJOIN model m ON ci.model_id = m.model_id\nJOIN brand b ON m.brand_id = b.brand_id\nWHERE\n    cu.name = '客户O';",
+   "raw": "SELECT\n    *\nFROM customer cu\nJOIN customer_intention ci ON cu.customer_id = ci.customer_id\nJOIN model m ON ci.model_id = m.model_id\nJOIN brand b ON m.brand_id = b.brand_id\nWHERE\n    cu.name = '客户O';",
+   "pred": "SELECT\n    *\nFROM customer cu\nJOIN customer_intention ci ON cu.customer_id = ci.customer_id\nJOIN model m ON ci.model_id = m.model_id\nJOIN brand b ON m.brand_id = b.brand_id\nWHERE\n    cu.name = '客户O';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1444,
+   "question": "请查询员工姓名等于'孙明'的销售订单中销售顾问编号、定金",
+   "instruction": "根据数据库表结构写出对应的SQL语句",
+   "gold": "SELECT\n    so.sales_consultant_id,\n    so.deposit_amount\nFROM employee e\nJOIN sales_order so ON e.employee_id = so.sales_consultant_id\nWHERE\n    e.name = '孙明';",
+   "raw": "SELECT\n    so.sales_consultant_id,\n    so.deposit_amount\nFROM employee e\nJOIN sales_order so ON e.employee_id = so.sales_consultant_id\nWHERE\n    e.name = '孙明';",
+   "pred": "SELECT\n    so.sales_consultant_id,\n    so.deposit_amount\nFROM employee e\nJOIN sales_order so ON e.employee_id = so.sales_consultant_id\nWHERE\n    e.name = '孙明';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 862,
+   "question": "麻烦查询每个服务类型对应的平均服务总费用",
+   "instruction": "根据数据库结构生成SQL",
+   "gold": "SELECT\n    service_type AS grp,\n    AVG(total_cost) AS avg_val\nFROM service_order\nGROUP BY\n    service_type;",
+   "raw": "SELECT\n    service_type AS grp,\n    AVG(total_cost) AS avg_val\nFROM service_order\nGROUP BY\n    service_type;",
+   "pred": "SELECT\n    service_type AS grp,\n    AVG(total_cost) AS avg_val\nFROM service_order\nGROUP BY\n    service_type;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1256,
+   "question": "帮我查询排量为'1.5L'、指导价高于39.89万的车型的车型类型、排量",
+   "instruction": "请将下面的中文问题改写为SQL查询语句",
+   "gold": "SELECT\n    model_type,\n    displacement\nFROM model\nWHERE\n    displacement = '1.5L'\n    AND guide_price > 39.89;",
+   "raw": "SELECT\n    model_type,\n    displacement\nFROM model\nWHERE\n    displacement = '1.5L'\n    AND guide_price > 39.89;",
+   "pred": "SELECT\n    model_type,\n    displacement\nFROM model\nWHERE\n    displacement = '1.5L'\n    AND guide_price > 39.89;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 229,
+   "question": "麻烦查询每个明细类型对应的最高明细金额",
+   "instruction": "请将下面的中文问题改写为SQL查询语句",
+   "gold": "SELECT\n    detail_type AS grp,\n    MAX(amount) AS max_val\nFROM order_detail\nGROUP BY\n    detail_type;",
+   "raw": "SELECT\n    detail_type AS grp,\n    MAX(amount) AS max_val\nFROM order_detail\nGROUP BY\n    detail_type;",
+   "pred": "SELECT\n    detail_type AS grp,\n    MAX(amount) AS max_val\nFROM order_detail\nGROUP BY\n    detail_type;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 678,
+   "question": "请统计品牌名称为'丰田'的客户购车意向数量",
+   "instruction": "请根据数据库结构编写SQL查询",
+   "gold": "SELECT\n    COUNT(*) AS cnt\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN customer_intention ci ON m.model_id = ci.model_id\nWHERE\n    b.brand_name = '丰田';",
+   "raw": "SELECT\n    COUNT(*) AS cnt\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN customer_intention ci ON m.model_id = ci.model_id\nWHERE\n    b.brand_name = '丰田';",
+   "pred": "SELECT\n    COUNT(*) AS cnt\nFROM brand b\nJOIN model m ON b.brand_id = m.brand_id\nJOIN customer_intention ci ON m.model_id = ci.model_id\nWHERE\n    b.brand_name = '丰田';",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1743,
+   "question": "麻烦找出购车总额超过13.79万的客户价值的服务总费用、最近购车时间",
+   "instruction": "根据数据库结构生成SQL",
+   "gold": "SELECT\n    服务总费用,\n    最近购车时间\nFROM v_customer_value\nWHERE\n    购车总额 > 13.79;",
+   "raw": "SELECT\n    服务总费用,\n    最近购车时间\nFROM v_customer_value\nWHERE\n    购车总额 > 13.79;",
+   "pred": "SELECT\n    服务总费用,\n    最近购车时间\nFROM v_customer_value\nWHERE\n    购车总额 > 13.79;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1242,
+   "question": "帮我从订单明细表中查询明细类型、明细金额、明细描述",
+   "instruction": "根据数据库结构生成SQL",
+   "gold": "SELECT\n    detail_type,\n    amount,\n    description\nFROM order_detail;",
+   "raw": "SELECT\n    detail_type,\n    amount,\n    description\nFROM order_detail;",
+   "pred": "SELECT\n    detail_type,\n    amount,\n    description\nFROM order_detail;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 1598,
+   "question": "请查看客户表的全部记录",
+   "instruction": "把下面的用户问题转换成SQL",
+   "gold": "SELECT\n    *\nFROM customer;",
+   "raw": "SELECT\n    *\nFROM customer;",
+   "pred": "SELECT\n    *\nFROM customer;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 472,
+   "question": "请分别统计每个性别的个数",
+   "instruction": "根据数据库结构,把问题翻译成SQL",
+   "gold": "SELECT\n    gender AS grp,\n    COUNT(*)\nFROM customer\nGROUP BY\n    gender;",
+   "raw": "SELECT\n    gender AS grp,\n    COUNT(*)\nFROM customer\nGROUP BY\n    gender;",
+   "pred": "SELECT\n    gender AS grp,\n    COUNT(*)\nFROM customer\nGROUP BY\n    gender;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 483,
+   "question": "请找出购车次数小于0.8的客户价值的服务次数、客户编号",
+   "instruction": "请根据给定的数据库结构生成对应的SQL语句",
+   "gold": "SELECT\n    服务次数,\n    customer_id\nFROM v_customer_value\nWHERE\n    购车次数 < 0.8;",
+   "raw": "SELECT\n    服务次数,\n    customer_id\nFROM v_customer_value\nWHERE\n    购车次数 < 0.8;",
+   "pred": "SELECT\n    服务次数,\n    customer_id\nFROM v_customer_value\nWHERE\n    购车次数 < 0.8;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 950,
+   "question": "麻烦查看客户表的身份证号、客户姓名、性别",
+   "instruction": "你是数据库专家,请根据数据库结构生成SQL",
+   "gold": "SELECT\n    id_card,\n    name,\n    gender\nFROM customer;",
+   "raw": "SELECT\n    id_card,\n    name,\n    gender\nFROM customer;",
+   "pred": "SELECT\n    id_card,\n    name,\n    gender\nFROM customer;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 748,
+   "question": "帮我查询客户价值中服务次数超过1.6的记录",
+   "instruction": "请将下面的中文问题改写为SQL查询语句",
+   "gold": "SELECT\n    *\nFROM v_customer_value\nWHERE\n    服务次数 > 1.6;",
+   "raw": "SELECT\n    *\nFROM v_customer_value\nWHERE\n    服务次数 > 1.6;",
+   "pred": "SELECT\n    *\nFROM v_customer_value\nWHERE\n    服务次数 > 1.6;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 278,
+   "question": "找出明细金额合计大于12.63万的明细类型",
+   "instruction": "把下面的用户问题转换成SQL",
+   "gold": "SELECT\n    detail_type AS grp,\n    SUM(amount)\nFROM order_detail\nGROUP BY\n    detail_type\nHAVING\n    SUM(amount) > 12.63;",
+   "raw": "SELECT\n    detail_type AS grp,\n    SUM(amount)\nFROM order_detail\nGROUP BY\n    detail_type\nHAVING\n    SUM(amount) > 12.63;",
+   "pred": "SELECT\n    detail_type AS grp,\n    SUM(amount)\nFROM order_detail\nGROUP BY\n    detail_type\nHAVING\n    SUM(amount) > 12.63;",
+   "em": true,
+   "ex": true
+  },
+  {
+   "idx": 415,
+   "question": "请查询客户姓名为'客户D'的服务订单中服务顾问编号、服务类型",
+   "instruction": "把下面的用户问题转换成SQL",
+   "gold": "SELECT\n    sv.service_consultant_id,\n    sv.service_type\nFROM customer cu\nJOIN service_order sv ON cu.customer_id = sv.customer_id\nWHERE\n    cu.name = '客户D';",
+   "raw": "SELECT\n    sv.service_consultant_id,\n    sv.service_type\nFROM customer cu\nJOIN service_order sv ON cu.customer_id = sv.customer_id\nWHERE\n    cu.name = '客户D';",
+   "pred": "SELECT\n    sv.service_consultant_id,\n    sv.service_type\nFROM customer cu\nJOIN service_order sv ON cu.customer_id = sv.customer_id\nWHERE\n    cu.name = '客户D';",
+   "em": true,
+   "ex": true
+  }
+ ],
+ "summary": {
+  "total": 100,
+  "em": 0.86,
+  "em_ok": 86,
+  "ex": 0.9,
+  "ex_ok": 90,
+  "ex_total_valid": 100,
+  "gold_failed": 0,
+  "pred_failed": 0
+ }
+}
