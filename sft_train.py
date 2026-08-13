@@ -25,6 +25,10 @@ import os
 import sys
 from pathlib import Path
 
+from transformers import TrainerCallback
+
+from peft import PeftModel
+
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
@@ -32,6 +36,28 @@ except Exception:
     pass
 
 _DEFAULT_MODEL = r"D:\models\Qwen\Qwen2.5-1.5B-Instruct"
+
+
+# ---------------------------------------------------------------
+# 回调:把 loss 显式写进日志(重定向到文件时 tqdm 不会显示 loss)
+# ---------------------------------------------------------------
+
+class LossLoggerCallback(TrainerCallback):
+    def on_log(self, args, state, control, logs=None, **kwargs):
+        if state.is_world_process_zero and logs:
+            print(f"[step {state.global_step}] loss={logs.get('loss')} "
+                  f"lr={logs.get('learning_rate')}", flush=True)
+
+
+def _latest_checkpoint(out_dir):
+    """找到 out_dir 中步数最大的 checkpoint-* 目录;没有则返回 None。"""
+    if not os.path.isdir(out_dir):
+        return None
+    cps = [d for d in os.listdir(out_dir) if d.startswith("checkpoint-")]
+    if not cps:
+        return None
+    cps.sort(key=lambda d: int(d.split("-")[-1]))
+    return os.path.join(out_dir, cps[-1])
 
 
 # ---------------------------------------------------------------
@@ -145,6 +171,8 @@ def main():
                         help="关闭梯度检查点(更省时间,更费显存)")
     parser.add_argument("--max-train-samples", type=int, default=None,
                         help="冒烟用:只取前 N 条训练")
+    parser.add_argument("--resume", action="store_true",
+                        help="从 output_dir 中最新的检查点续训")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
@@ -176,19 +204,29 @@ def main():
     model.config.use_cache = False
 
     # ---------- LoRA ----------
-    print("[3/5] 应用 LoRA ...")
-    lora_config = LoraConfig(
-        r=args.lora_r,
-        lora_alpha=args.lora_alpha,
-        target_modules=[
-            "q_proj", "k_proj", "v_proj", "o_proj",
-            "gate_proj", "up_proj", "down_proj",
-        ],
-        lora_dropout=0.05,
-        bias="none",
-        task_type="CAUSAL_LM",
-    )
-    model = get_peft_model(model, lora_config)
+    out_dir = Path(args.out)
+    if args.resume:
+        # torch 2.3.1 禁用了 torch.load(Trainer 续训依赖它),这里改用 safetensors
+        # 只恢复 adapter 权重、重建优化器,不加载 optimizer/scheduler 状态。
+        cp_dir = _latest_checkpoint(out_dir)
+        if cp_dir is None:
+            raise SystemExit(f"[--resume] {out_dir} 下没有 checkpoint-* 检查点")
+        print(f"[3/5] 续训:加载 {cp_dir} 的 adapter 权重(优化器重建)")
+        model = PeftModel.from_pretrained(model, cp_dir, is_trainable=True)
+    else:
+        print("[3/5] 应用 LoRA ...")
+        lora_config = LoraConfig(
+            r=args.lora_r,
+            lora_alpha=args.lora_alpha,
+            target_modules=[
+                "q_proj", "k_proj", "v_proj", "o_proj",
+                "gate_proj", "up_proj", "down_proj",
+            ],
+            lora_dropout=0.05,
+            bias="none",
+            task_type="CAUSAL_LM",
+        )
+        model = get_peft_model(model, lora_config)
     model.enable_input_require_grads()
     model.print_trainable_parameters()
 
@@ -197,7 +235,6 @@ def main():
 
     # ---------- 训练 ----------
     print(f"[4/5] 开始训练 ...")
-    out_dir = Path(args.out)
     training_args = TrainingArguments(
         output_dir=str(out_dir),
         num_train_epochs=args.epochs,
@@ -210,7 +247,8 @@ def main():
         fp16=True,
         gradient_checkpointing=not args.no_grad_ckpt,
         logging_steps=10,
-        save_strategy="no",
+        save_strategy="steps",
+        save_steps=50,
         remove_unused_columns=False,
         seed=args.seed,
         report_to=[],
@@ -220,6 +258,7 @@ def main():
         args=training_args,
         train_dataset=train_dataset,
         data_collator=collate_fn(tokenizer),
+        callbacks=[LossLoggerCallback()],
     )
     trainer.train()
 
